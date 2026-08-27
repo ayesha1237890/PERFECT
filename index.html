@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PERFECT FIT — Your Digital Wardrobe</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Background -->
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">
+      PERFECT<span>FIT</span>
+    </div>
+
+    <button class="nav-button" onclick="document.getElementById('upload-section').scrollIntoView()">
+      My Wardrobe
+    </button>
+  </nav>
+
+
+  <!-- Hero -->
+  <section class="hero">
+
+    <div class="hero-text">
+      <p class="eyebrow">YOUR PERSONAL DIGITAL WARDROBE</p>
+
+      <h1>
+        Find your
+        <span>perfect fit.</span>
+      </h1>
+
+      <p class="hero-description">
+        Upload the clothes you already own. Mix, match, and discover
+        outfit combinations you never knew you had.
+      </p>
+
+      <button
+        class="primary-button"
+        onclick="document.getElementById('upload-section').scrollIntoView()"
+      >
+        Build My Wardrobe
+        <span>→</span>
+      </button>
+    </div>
+
+    <div class="hero-orb">
+      <div class="orb-ring ring-one"></div>
+      <div class="orb-ring ring-two"></div>
+
+      <div class="floating-card card-top">
+        ✦
+      </div>
+
+      <div class="floating-card card-bottom">
+        ♡
+      </div>
+
+      <div class="hero-mannequin">
+        <div class="hero-head"></div>
+        <div class="hero-body"></div>
+        <div class="hero-leg left-leg"></div>
+        <div class="hero-leg right-leg"></div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- Upload -->
+  <section class="upload-section" id="upload-section">
+
+    <div class="section-heading">
+      <p class="eyebrow">STEP 01</p>
+      <h2>Build your wardrobe.</h2>
+      <p>
+        Upload images of the clothes you already own.
+        Choose a category for each item.
+      </p>
+    </div>
+
+
+    <div class="upload-controls">
+
+      <label for="clothing-name">
+        Clothing Name
+      </label>
+
+      <input
+        type="text"
+        id="clothing-name"
+        placeholder="Example: White Oversized Shirt"
+      />
+
+
+      <label for="category">
+        Category
+      </label>
+
+      <select id="category">
+        <option value="top">Top</option>
+        <option value="bottom">Bottom</option>
+        <option value="outerwear">Outerwear</option>
+        <option value="shoes">Shoes</option>
+        <option value="accessory">Accessory</option>
+      </select>
+
+
+      <label class="upload-box">
+
+        <input
+          type="file"
+          id="clothing-upload"
+          accept="image/*"
+          multiple
+        />
+
+        <span class="upload-icon">+</span>
+
+        <span>
+          Upload Clothing Images
+          <small>JPG, PNG, WEBP</small>
+        </span>
+
+      </label>
+
+    </div>
+
+
+    <div class="wardrobe-header">
+      <h3>My Wardrobe</h3>
+      <span id="clothing-count">0 items</span>
+    </div>
+
+
+    <div class="wardrobe-grid" id="wardrobe-grid">
+
+      <div class="empty-wardrobe">
+        <div>✦</div>
+        <p>Your wardrobe is waiting.</p>
+        <span>Upload your first clothing item.</span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- Outfit Generator -->
+  <section class="generator-section">
+
+    <div class="section-heading">
+      <p class="eyebrow">STEP 02</p>
+      <h2>Create the perfect outfit.</h2>
+      <p>
+        Select your mood or occasion and let PERFECT FIT
+        create a combination for you.
+      </p>
+    </div>
+
+
+    <div class="mode-buttons">
+
+      <button class="mode active" data-mode="school">
+        🎓 School
+      </button>
+
+      <button class="mode" data-mode="event">
+        ✨ Event
+      </button>
+
+      <button class="mode" data-mode="comfort">
+        ☁ Comfort
+      </button>
+
+      <button class="mode" data-mode="surprise">
+        🎲 Surprise Me
+      </button>
+
+    </div>
+
+
+    <div class="outfit-studio">
+
+      <!-- Left Suggestions -->
+      <div class="suggestion-panel">
+
+        <p class="panel-label">STYLE SUGGESTION</p>
+
+        <h3 id="outfit-title">
+          Your perfect outfit
+        </h3>
+
+        <p id="outfit-description">
+          Upload clothes and we'll create your first combination.
+        </p>
+
+
+        <div class="outfit-list" id="outfit-list">
+
+          <div class="outfit-list-empty">
+            Your selected items will appear here.
+          </div>
+
+        </div>
+
+
+        <button class="generate-button" id="generate-button">
+          ✦ Generate Outfit
+        </button>
+
+      </div>
+
+
+      <!-- Avatar -->
+      <div class="avatar-stage">
+
+        <div class="stage-label">
+          LIVE PREVIEW
+        </div>
+
+
+        <div class="avatar">
+
+          <div class="avatar-head"></div>
+
+          <div class="avatar-neck"></div>
+
+
+          <!-- Top -->
+          <div class="clothing-layer top-layer" id="top-layer">
+            <span>TOP</span>
+          </div>
+
+
+          <!-- Bottom -->
+          <div class="clothing-layer bottom-layer" id="bottom-layer">
+            <span>BOTTOM</span>
+          </div>
+
+
+          <!-- Outerwear -->
+          <div class="clothing-layer outerwear-layer" id="outerwear-layer">
+          </div>
+
+
+          <div class="avatar-leg avatar-left-leg"></div>
+          <div class="avatar-leg avatar-right-leg"></div>
+
+
+          <!-- Shoes -->
+          <div class="shoes-layer" id="shoes-layer">
+            <div class="shoe-placeholder">SHOES</div>
+          </div>
+
+        </div>
+
+
+        <div class="avatar-shadow"></div>
+
+      </div>
+
+
+      <!-- Right Panel -->
+      <div class="perfect-panel">
+
+        <div class="perfect-score">
+          <p>PERFECT MATCH</p>
+
+          <div class="score-circle">
+            <span id="score">--</span>
+          </div>
+        </div>
+
+
+        <div class="style-tip">
+          <span>✦</span>
+
+          <div>
+            <strong>Style Tip</strong>
+
+            <p id="style-tip">
+              Your personalized style advice will appear here.
+            </p>
+          </div>
+        </div>
+
+
+        <button class="secondary-button" id="try-again-button">
+          ↻ Try Another
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- Final Section -->
+  <section class="final-section">
+
+    <p class="eyebrow">PERFECT IS PERSONAL</p>
+
+    <h2>
+      Your wardrobe.
+      <br />
+      <span>Your possibilities.</span>
+    </h2>
+
+    <p>
+      There isn't one perfect outfit.
+      There is an outfit that feels perfect for you.
+    </p>
+
+    <button
+      class="primary-button"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    >
+      Start Again
+      <span>↑</span>
+    </button>
+
+  </section>
+
+
+  <footer>
+    <div>PERFECT<span>FIT</span></div>
+
+    <p>Designed for the Perfect Day Competition.</p>
+  </footer>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
